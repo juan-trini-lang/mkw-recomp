@@ -117,6 +117,9 @@ void barrier(VkCommandBuffer cb, VkPipelineStageFlags2 src, VkAccessFlags2 sa, V
 static inline void lock(void) {
     if (!__atomic_load_n(&tex_ready, __ATOMIC_ACQUIRE)) plat_once(&tex_once, tex_init, NULL);
     if (tex_excl_depth++) return;
+    // PlatMutex has no shared -> exclusive upgrade: taking it here while this thread holds it shared would wait on
+    // itself forever. Nothing does today; a change that nests stops here instead of hanging.
+    if (tex_shared_depth) rt_fatal("vk: the texture lock taken exclusive by a thread that holds it shared");
     plat_mutex_lock(&tex_lock);
 }
 static inline void unlock(void) {
