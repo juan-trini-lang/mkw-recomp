@@ -21,7 +21,10 @@ of each one. Every batch is independent; there are no assignments.
 3. Check its form: `uv run tools/analisis/bin/frames_batches.py --check`. If you have the game, also check it against
    the binary: `MKW_GAME=<your 1.9.0 dump> uv run tools/analisis/bin/frames_merge.py --version 190 <your file>`
    (prints what it would merge and every row it refuses, with why).
-4. Open a pull request with only that file, one batch per pull request. Say whether an AI assistant did the reading
+4. Regenerate the batch table so it lists your reading (`uv run cog -r -I tools/analisis/bin
+   docs/logic-hz/190/README.md`; the pre-commit's docs check asks for it) and open a pull request with that file and
+   the table, one batch per pull request. If another reading lands first, the maintainers regenerate the table when
+   merging: no need to rebase. Say whether an AI assistant did the reading
    (that is fine; you answer for the result). The maintainers merge the verdicts into
    `recomp/logic-frames-190.tsv`, from which the build makes the patches, and you are credited in the release notes.
 
